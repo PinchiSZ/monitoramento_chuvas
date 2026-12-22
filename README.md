@@ -2,78 +2,58 @@
 
 <img src="https://flagcdn.com/w20/br.png" width="16" height="11" alt="BR"> **PT** &nbsp;·&nbsp; <img src="https://flagcdn.com/w20/gb.png" width="16" height="11" alt="GB"> [EN-GB](README.en-GB.md)
 
-Programa em C que lê uma matriz de chuva (7 dias × 4 bairros), calcula totais e médias por bairro, identifica o dia mais chuvoso e o bairro mais afetado e exibe tabelas, classificação e um heatmap no terminal.
+# 🌧️ Monitoramento de chuvas por bairro
 
-Trabalho da disciplina Algoritmos e Pensamento Computacional (Experiência Prática III).
+Programa em C que registra a chuva diária (mm) de 4 bairros durante 7 dias e gera um resumo do período.
 
-## O que o programa faz
+Projeto desenvolvido na **Experiência Prática III** da disciplina de Algoritmos e Pensamento Computacional.
 
-- lê `chuva[7][4]` com validação de faixa (0 a 300 mm) e aceita vírgula ou ponto como separador decimal
-- soma os dias de cada bairro e calcula a média do período
-- encontra o bairro com maior total acumulado e o dia com maior soma entre os bairros
-- exibe a tabela de chuva diária, a classificação por dia, o resumo por bairro e um heatmap de intensidade (bônus)
+## Funcionalidades
 
-Classificação usada: 0 mm sem chuva; abaixo de 5 mm fraca; de 5 a 25 mm moderada; acima de 25 mm forte.
+- Entrada de dados com validação (de 0 a 300 mm, com vírgula ou ponto)
+- Total e média de chuva por bairro
+- Identificação do bairro mais afetado e do dia mais chuvoso
+- Classificação diária da chuva
+- Heatmap de intensidade no terminal (bônus)
 
-## Compilação
+| Classificação | Chuva (mm) |
+|---|---|
+| Sem chuva | 0 |
+| Fraca | acima de 0 e abaixo de 5 |
+| Moderada | de 5 a 25 |
+| Forte | acima de 25 |
+
+## Como executar
 
 Com GCC:
 
 ```bash
 gcc -std=c99 -Wall -Wextra main.c -o chuvas
-```
-
-Com CMake:
-
-```bash
-cmake -S . -B build
-cmake --build build
-```
-
-## Execução
-
-```bash
 ./chuvas
 ```
 
-O programa pede os valores dia a dia, bairro a bairro. Exemplo de entrada (7 dias × 4 bairros):
+Com CMake (3.10 ou superior):
 
-```text
-Dia 1 - Centro (mm): 12,5
-Dia 1 - Norte (mm): 0
-Dia 1 - Sul (mm): 3.2
-Dia 1 - Leste (mm): 28
-...
+```bash
+mkdir build
+cd build
+cmake ..
+cmake --build .
+./monitoramento_chuvas
 ```
 
-Saída parcial esperada:
+No Windows, o executável tem a extensão `.exe` e, com o Visual Studio, fica na pasta `Debug`. Se os acentos aparecerem errados, execute `chcp 65001` antes do programa.
 
-```text
-========== CHUVA DIÁRIA (mm) ==========
-Dia     Centro        Norte         Sul           Leste
-1       12.50         0.00          3.20          28.00
-...
+## Sobre o projeto
 
-========== RESUMO POR BAIRRO ==========
-Bairro        Total (mm)    Média (mm)
-Centro        ...
-Norte         ...
-Sul           ...
-Leste         ...
-
-Bairro mais afetado: ...
-Dia mais chuvoso:    dia ... (... mm somados em todos os bairros)
-
-========== HEATMAP DE INTENSIDADE (bônus) ==========
-...
-```
+Projeto acadêmico criado para treinar **modelagem de dados**: como representar dias, bairros e medições em vetores e matrizes. Não usa banco de dados.
 
 ## Estrutura
 
-```text
+```
 .
-├── CMakeLists.txt
 ├── main.c
+├── CMakeLists.txt
 ├── .gitignore
 ├── README.md
 └── README.en-GB.md
@@ -81,19 +61,41 @@ Dia mais chuvoso:    dia ... (... mm somados em todos os bairros)
 
 ## Decisões de implementação
 
-- a leitura usa `fgets` e descarta o resto da linha quando o buffer estoura, para não misturar entradas
-- `textoParaReal` aceita vírgula e ponto e rejeita texto que não seja número inteiro válido
-- a comparação de máximo é estrita (`>`), então em caso de empate fica o primeiro índice encontrado
-- o heatmap usa uma rampa de 10 caracteres (` .:-=+*#%@`) escalada pelo maior valor da matriz; qualquer chuva maior que zero aparece pelo menos como `.`
+- Matriz `chuva[DIAS][BAIRROS]`: cada linha é um dia e cada coluna é um bairro.
+- Constantes (`#define`) para as dimensões e os limites.
+- Funções separadas para entrada, cálculo e exibição.
+- A classificação é calculada na exibição, sem uma matriz extra.
+- Em caso de empate, vale o primeiro bairro ou dia encontrado.
 
-## Limitações
+## Saída parcial esperada
 
-- os limites da classificação (5 mm e 25 mm) são uma proposta didática, não uma norma meteorológica
-- o programa não persiste dados; a matriz existe só em memória durante a execução
-- sem testes automatizados; a validação é feita por execução manual
-- o heatmap assume terminal com largura suficiente para 4 colunas de 14 caracteres
+Entrada: em todos os dias, exceto o 3, informe `10`, `2`, `0` e `4` (Centro, Norte, Sul e Leste). No dia 3, informe `30`, `20`, `5` e `15`.
 
-## Referências
+```
+========== RESUMO POR BAIRRO ==========
+Bairro        Total (mm)    Média (mm)
+Centro        90.00         12.86
+Norte         32.00         4.57
+Sul           5.00          0.71
+Leste         39.00         5.57
 
+Bairro mais afetado: Centro (90.00 mm no período)
+Dia mais chuvoso:    dia 3 (70.00 mm somados em todos os bairros)
+```
+
+## O que aprendi
+
+- Organizar dados relacionados em uma matriz e percorrê-la por linhas ou colunas.
+- Zerar acumuladores no momento certo para não misturar resultados.
+- Validar a entrada antes de processar os dados.
+- Dividir o programa em funções com responsabilidades claras.
+
+## Conceitos praticados
+
+- Matrizes e vetores
+- Laços aninhados
+- Funções e passagem de parâmetros
+- Validação de entrada com `fgets` e `strtod`
+- Busca do maior valor
 - C99 standard (ISO/IEC 9899:1999)
 - CMake documentation: https://cmake.org/documentation/
