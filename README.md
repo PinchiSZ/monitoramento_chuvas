@@ -1,5 +1,3 @@
-# Monitoramento de chuvas por bairro
-
 <img src="https://flagcdn.com/w20/br.png" width="16" height="11" alt="BR"> **PT** &nbsp;·&nbsp; <img src="https://flagcdn.com/w20/gb.png" width="16" height="11" alt="GB"> [EN-GB](README.en-GB.md)
 
 # 🌧️ Monitoramento de chuvas por bairro
