@@ -1,5 +1,3 @@
-# Rain monitoring by neighbourhood
-
 <img src="https://flagcdn.com/w20/br.png" width="16" height="11" alt="BR"> [PT](README.md) &nbsp;·&nbsp; <img src="https://flagcdn.com/w20/gb.png" width="16" height="11" alt="GB"> **EN-GB**
 
 # 🌧️ Neighbourhood rainfall monitoring
